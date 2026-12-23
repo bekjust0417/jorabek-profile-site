@@ -59,6 +59,16 @@
     .menu-toggle{display:none;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
     .mobile-drawer{display:none;margin-top:10px;padding:14px;border-radius:20px;background:rgba(10,6,22,.92);border:1px solid rgba(255,255,255,.16);flex-direction:column;gap:8px}
     .mobile-drawer.is-open{display:flex}
+    .language-wrap{position:relative;flex:none;margin-left:6px}
+    .language-toggle{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 11px;border-radius:12px;border:1px solid rgba(212,175,55,.38);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;white-space:nowrap}
+    .language-toggle:hover,.language-toggle[aria-expanded="true"]{background:rgba(157,78,221,.22);border-color:rgba(212,175,55,.65)}
+    .language-flag{font-size:1.05rem;line-height:1}
+    .language-code{font-size:.78rem;font-weight:700;letter-spacing:.04em}
+    .language-menu{position:absolute;right:0;top:calc(100% + 10px);width:190px;padding:8px;border-radius:16px;background:rgba(10,6,22,.96);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 48px rgba(0,0,0,.55);backdrop-filter:blur(22px);display:none;z-index:70}
+    .language-menu.is-open{display:grid;gap:4px}
+    .language-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:0;border-radius:10px;background:transparent;color:var(--text);cursor:pointer;text-align:left}
+    .language-option:hover,.language-option.is-active{background:rgba(157,78,221,.24)}
+    .language-option.is-active{box-shadow:inset 0 0 0 1px rgba(212,175,55,.38)}
     .cosmos-section{min-height:100dvh;padding:112px 20px 72px;display:flex;align-items:center;justify-content:center}
     .container{width:min(1140px,100%);margin:0 auto}
     .section-title{margin-top:14px;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;background:linear-gradient(120deg,#fff 10%,#f5d78d 55%,#ff85c0 95%);background-clip:text;-webkit-background-clip:text;color:transparent}
@@ -97,23 +107,35 @@
   <div id="cosmic-webgl" aria-hidden="true"></div><div id="warp" class="warp" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="navbar-wrap">
-      <nav class="navbar-glass" aria-label="Asosiy navigatsiya">
+      <nav class="navbar-glass" aria-label="Asosiy navigatsiya" data-i18n-aria="nav_aria">
         <button type="button" class="brand-btn" data-nav="home"><span class="brand-orb"></span><span>Jorabek Boronov</span></button>
         <div class="nav-links">
-          <button type="button" class="nav-btn is-active" data-nav="home">HOME</button>
-          <button type="button" class="nav-btn" data-nav="about">ABOUT</button>
-          <button type="button" class="nav-btn" data-nav="career">CAREER</button>
-          <button type="button" class="nav-btn" data-nav="shelfguard">SHELFGUARD</button>
-          <button type="button" class="nav-btn" data-nav="contact">CONTACT</button>
+          <button type="button" class="nav-btn is-active" data-nav="home" data-i18n="nav_home">HOME</button>
+          <button type="button" class="nav-btn" data-nav="about" data-i18n="nav_about">ABOUT</button>
+          <button type="button" class="nav-btn" data-nav="career" data-i18n="nav_career">CAREER</button>
+          <button type="button" class="nav-btn" data-nav="shelfguard" data-i18n="nav_shelfguard">SHELFGUARD</button>
+          <button type="button" class="nav-btn" data-nav="contact" data-i18n="nav_contact">CONTACT</button>
         </div>
-        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menyu</button>
+        <div class="language-wrap">
+          <button type="button" id="language-toggle" class="language-toggle" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="language_menu_aria">
+            <span id="language-flag" class="language-flag" aria-hidden="true">🇺🇿</span>
+            <span id="language-code" class="language-code">UZ</span>
+          </button>
+          <div id="language-menu" class="language-menu" role="menu" aria-label="Tilni tanlang" data-i18n-aria="language_menu_label">
+            <button type="button" class="language-option" role="menuitem" data-language="uz"><span>🇺🇿</span><span>O‘zbekcha</span></button>
+            <button type="button" class="language-option" role="menuitem" data-language="en"><span>🇬🇧</span><span>English</span></button>
+            <button type="button" class="language-option" role="menuitem" data-language="ru"><span>🇷🇺</span><span>Русский</span></button>
+            <button type="button" class="language-option" role="menuitem" data-language="tr"><span>🇹🇷</span><span>Türkçe</span></button>
+          </div>
+        </div>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" data-i18n="menu_toggle">Menyu</button>
       </nav>
       <div id="mobile-drawer" class="mobile-drawer">
-        <button type="button" class="nav-btn is-active" data-nav="home" style="text-align:left">HOME — Bosh sahifa</button>
-        <button type="button" class="nav-btn" data-nav="about" style="text-align:left">ABOUT — Men haqimda</button>
-        <button type="button" class="nav-btn" data-nav="career" style="text-align:left">CAREER — Faoliyatim</button>
-        <button type="button" class="nav-btn" data-nav="shelfguard" style="text-align:left">SHELFGUARD — Loyiham</button>
-        <button type="button" class="nav-btn" data-nav="contact" style="text-align:left">CONTACT — Aloqa</button>
+        <button type="button" class="nav-btn is-active" data-nav="home" style="text-align:left" data-i18n="mobile_home">HOME — Bosh sahifa</button>
+        <button type="button" class="nav-btn" data-nav="about" style="text-align:left" data-i18n="mobile_about">ABOUT — Men haqimda</button>
+        <button type="button" class="nav-btn" data-nav="career" style="text-align:left" data-i18n="mobile_career">CAREER — Faoliyatim</button>
+        <button type="button" class="nav-btn" data-nav="shelfguard" style="text-align:left" data-i18n="mobile_shelfguard">SHELFGUARD — Loyiham</button>
+        <button type="button" class="nav-btn" data-nav="contact" style="text-align:left" data-i18n="mobile_contact">CONTACT — Aloqa</button>
       </div>
     </header>
     <main>
@@ -121,16 +143,16 @@
         <div class="container hero-grid">
           <div class="glass-panel card-pad" style="display:flex;flex-direction:column;justify-content:space-between">
             <div>
-              <span class="glass-pill">Binafsha-pushti tumanliklar</span>
+              <span class="glass-pill" data-i18n="hero_badge">Binafsha-pushti tumanliklar</span>
               <h1 class="hero-name">Boronov Jorabek Ulug‘bek o‘g‘li</h1>
-              <p style="margin-top:14px;font-size:1.15rem;font-weight:500">Tadbirkor | Dasturiy mahsulotlar asoschisi | Texnologiyalar va innovatsiyalar ishqibozi</p>
-              <p style="margin-top:12px;color:var(--muted)">Iqtisodiyot, moliya va bank tajribasini zamonaviy texnologiyalar, sun’iy intellekt va avtomatlashtirish bilan uyg‘unlashtiruvchi yosh tadbirkor. Hozirda <strong style="color:#f5d78d">ShelfGuard</strong> loyihasini ishlab chiqmoqda.</p>
+              <p style="margin-top:14px;font-size:1.15rem;font-weight:500" data-i18n="hero_role">Tadbirkor | Dasturiy mahsulotlar asoschisi | Texnologiyalar va innovatsiyalar ishqibozi</p>
+              <p style="margin-top:12px;color:var(--muted)" data-i18n="hero_intro">Iqtisodiyot, moliya va bank tajribasini zamonaviy texnologiyalar, sun’iy intellekt va avtomatlashtirish bilan uyg‘unlashtiruvchi yosh tadbirkor. Hozirda <strong style="color:#f5d78d">ShelfGuard</strong> loyihasini ishlab chiqmoqda.</p>
             </div>
             <div class="actions">
-              <button type="button" class="btn-primary" data-nav="shelfguard">ShelfGuard loyihasi →</button>
-              <button type="button" class="btn-glass" data-nav="about">Men haqimda</button>
-              <button type="button" class="btn-glass" data-nav="career">Faoliyatim</button>
-              <button type="button" class="btn-glass" data-nav="contact">Aloqa</button>
+              <button type="button" class="btn-primary" data-nav="shelfguard" data-i18n="hero_shelfguard">ShelfGuard loyihasi →</button>
+              <button type="button" class="btn-glass" data-nav="about" data-i18n="hero_about">Men haqimda</button>
+              <button type="button" class="btn-glass" data-nav="career" data-i18n="hero_career">Faoliyatim</button>
+              <button type="button" class="btn-glass" data-nav="contact" data-i18n="hero_contact">Aloqa</button>
             </div>
           </div>
         </div>
@@ -138,83 +160,83 @@
 
       <section id="about" class="cosmos-section">
         <div class="container">
-          <span class="glass-pill">ABOUT — Oltin va pushti kosmik muhit</span>
-          <h2 class="section-title">Men haqimda</h2>
+          <span class="glass-pill" data-i18n="about_badge">ABOUT — Oltin va pushti kosmik muhit</span>
+          <h2 class="section-title" data-i18n="nav_about_title">Men haqimda</h2>
           <div class="two-col" style="margin-top:26px">
             <article class="glass-panel card-pad">
-              <h3>Biografik ma’lumotlar</h3>
+              <h3 data-i18n="bio_title">Biografik ma’lumotlar</h3>
               <div class="meta-list">
-                <div class="meta-item"><div class="meta-label">To‘liq ism-sharif</div><div>Boronov Jorabek Ulug‘bek o‘g‘li</div></div>
-                <div class="meta-item"><div class="meta-label">Tug‘ilgan sana</div><div>17.04.2000</div></div>
-                <div class="meta-item"><div class="meta-label">Tug‘ilgan joy</div><div>O‘zbekiston Respublikasi, Namangan viloyati, Mingbuloq tumani</div></div>
-                <div class="meta-item"><div class="meta-label">Kasbiy yo‘nalish</div><div>Tadbirkor, dasturiy mahsulotlar va texnologik loyihalar asoschisi</div></div>
+                <div class="meta-item"><div class="meta-label" data-i18n="full_name_label">To‘liq ism-sharif</div><div>Boronov Jorabek Ulug‘bek o‘g‘li</div></div>
+                <div class="meta-item"><div class="meta-label" data-i18n="birth_date_label">Tug‘ilgan sana</div><div>17.04.2000</div></div>
+                <div class="meta-item"><div class="meta-label" data-i18n="birth_place_label">Tug‘ilgan joy</div><div data-i18n="birth_place">O‘zbekiston Respublikasi, Namangan viloyati, Mingbuloq tumani</div></div>
+                <div class="meta-item"><div class="meta-label" data-i18n="profession_label">Kasbiy yo‘nalish</div><div data-i18n="profession">Tadbirkor, dasturiy mahsulotlar va texnologik loyihalar asoschisi</div></div>
               </div>
-              <p style="margin-top:14px;color:var(--muted)">Boronov Jorabek O‘zbekiston Respublikasi Namangan viloyati Mingbuloq tumanida tug‘ilgan. U iqtisodiyot, moliya va bank sohasida tajriba orttirgan, keyinchalik sun’iy intellekt, dasturiy mahsulotlar, avtomatlashtirish va raqamli biznes yo‘nalishlariga qiziqib, innovatsion loyihalar ustida ishlamoqda.</p>
+              <p style="margin-top:14px;color:var(--muted)" data-i18n="bio_text">Boronov Jorabek O‘zbekiston Respublikasi Namangan viloyati Mingbuloq tumanida tug‘ilgan. U iqtisodiyot, moliya va bank sohasida tajriba orttirgan, keyinchalik sun’iy intellekt, dasturiy mahsulotlar, avtomatlashtirish va raqamli biznes yo‘nalishlariga qiziqib, innovatsion loyihalar ustida ishlamoqda.</p>
             </article>
             <article class="glass-panel card-pad">
-              <h3>Ta’lim tarixi</h3>
+              <h3 data-i18n="education_title">Ta’lim tarixi</h3>
               <div class="meta-list">
-                <div class="meta-item"><div class="meta-label">2012–2016</div><div>Namangan viloyati Mingbuloq tumani 14-sonli umumta’lim maktabi</div></div>
-                <div class="meta-item"><div class="meta-label">2016–2019</div><div>Jomashuy melioratsiya kasb-hunar kolleji</div></div>
-                <div class="meta-item"><div class="meta-label">2019–2024</div><div>Namangan davlat universiteti</div><div style="font-size:.9rem;color:var(--muted);margin-top:4px">Mutaxassisligi: Iqtisodiyot (soha va tarmoqlar bo‘yicha)</div></div>
+                <div class="meta-item"><div class="meta-label">2012–2016</div><div data-i18n="school">Namangan viloyati Mingbuloq tumani 14-sonli umumta’lim maktabi</div></div>
+                <div class="meta-item"><div class="meta-label">2016–2019</div><div data-i18n="college">Jomashuy melioratsiya kasb-hunar kolleji</div></div>
+                <div class="meta-item"><div class="meta-label">2019–2024</div><div data-i18n="university">Namangan davlat universiteti</div><div style="font-size:.9rem;color:var(--muted);margin-top:4px" data-i18n="speciality">Mutaxassisligi: Iqtisodiyot (soha va tarmoqlar bo‘yicha)</div></div>
               </div>
             </article>
           </div>
           <article class="glass-panel card-pad" style="margin-top:24px">
-            <h3>Shaxsiy maqsadlar</h3>
-            <p style="margin-top:10px;color:var(--muted)">Kelajakdagi asosiy maqsad — zamonaviy texnologiyalar sohasida professional rivojlanish, o‘z dasturiy mahsulotlarini yaratish, innovatsion loyihalarni amaliyotga tatbiq etish va raqamli tadbirkorlik yo‘nalishini kengaytirish. Asosiy intilish — foydali texnologik yechimlar yaratish va g‘oyalarni real mahsulotlarga aylantirish.</p>
+            <h3 data-i18n="goals_title">Shaxsiy maqsadlar</h3>
+            <p style="margin-top:10px;color:var(--muted)" data-i18n="goals_text">Kelajakdagi asosiy maqsad — zamonaviy texnologiyalar sohasida professional rivojlanish, o‘z dasturiy mahsulotlarini yaratish, innovatsion loyihalarni amaliyotga tatbiq etish va raqamli tadbirkorlik yo‘nalishini kengaytirish. Asosiy intilish — foydali texnologik yechimlar yaratish va g‘oyalarni real mahsulotlarga aylantirish.</p>
           </article>
         </div>
       </section>
 
       <section id="career" class="cosmos-section">
         <div class="container">
-          <span class="glass-pill">CAREER — Ko‘k-binafsha galaktika</span>
-          <h2 class="section-title">Mehnat faoliyatim</h2>
+          <span class="glass-pill" data-i18n="career_badge">CAREER — Ko‘k-binafsha galaktika</span>
+          <h2 class="section-title" data-i18n="career_title">Mehnat faoliyatim</h2>
           <div class="timeline">
-            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2021–2022</span><h3>Mingbuloq tumani Moliya bo‘limi</h3><p style="color:var(--muted);margin-top:6px">Moliya sohasida dastlabki amaliy tajriba. Moliyaviy jarayonlar va tashkilot faoliyatini yuritish bo‘yicha tajriba.</p></article>
-            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2022–2023</span><h3>O‘zbekiston Milliy banki, Namangan filiali</h3><p style="color:var(--muted);margin-top:6px">Birinchi toifali mutaxassis. Bank xizmatlari, mijozlar bilan ishlash va moliyaviy operatsiyalar bo‘yicha tajriba.</p></article>
-            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2023–2025</span><h3>Ipak Yo‘li banki, Namangan mikroqarzlar bo‘limi</h3><p style="color:var(--muted);margin-top:6px">Birinchi toifali mutaxassis. Mikroqarz yo‘nalishi, mijozlar va bank xizmatlari bo‘yicha amaliy tajriba.</p></article>
-            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2026-yildan</span><h3>Axborot texnologiyalari va dasturiy mahsulotlar</h3><p style="color:var(--muted);margin-top:6px">Dasturiy mahsulotlar, sun’iy intellekt, avtomatlashtirish va texnologik loyihalar ustida faoliyat.</p><p style="color:#f5d78d;margin-top:8px;font-size:.9rem">ShelfGuard loyihasi ishlab chiqish bosqichida.</p></article>
+            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2021–2022</span><h3 data-i18n="career1_title">Mingbuloq tumani Moliya bo‘limi</h3><p style="color:var(--muted);margin-top:6px" data-i18n="career1_text">Moliya sohasida dastlabki amaliy tajriba. Moliyaviy jarayonlar va tashkilot faoliyatini yuritish bo‘yicha tajriba.</p></article>
+            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2022–2023</span><h3 data-i18n="career2_title">O‘zbekiston Milliy banki, Namangan filiali</h3><p style="color:var(--muted);margin-top:6px" data-i18n="career2_text">Birinchi toifali mutaxassis. Bank xizmatlari, mijozlar bilan ishlash va moliyaviy operatsiyalar bo‘yicha tajriba.</p></article>
+            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge">2023–2025</span><h3 data-i18n="career3_title">Ipak Yo‘li banki, Namangan mikroqarzlar bo‘limi</h3><p style="color:var(--muted);margin-top:6px" data-i18n="career3_text">Birinchi toifali mutaxassis. Mikroqarz yo‘nalishi, mijozlar va bank xizmatlari bo‘yicha amaliy tajriba.</p></article>
+            <article class="glass-panel card-pad" style="position:relative"><span class="timeline-dot"></span><span class="year-badge" data-i18n="career4_year">2026-yildan</span><h3 data-i18n="career4_title">Axborot texnologiyalari va dasturiy mahsulotlar</h3><p style="color:var(--muted);margin-top:6px" data-i18n="career4_text">Dasturiy mahsulotlar, sun’iy intellekt, avtomatlashtirish va texnologik loyihalar ustida faoliyat.</p><p style="color:#f5d78d;margin-top:8px;font-size:.9rem" data-i18n="career4_note">ShelfGuard loyihasi ishlab chiqish bosqichida.</p></article>
           </div>
         </div>
       </section>
 
       <section id="shelfguard" class="cosmos-section">
         <div class="container">
-          <span class="glass-pill">SHELFGUARD — Texnologik futuristik kosmos</span>
+          <span class="glass-pill" data-i18n="shelfguard_badge">SHELFGUARD — Texnologik futuristik kosmos</span>
           <h2 class="section-title">ShelfGuard</h2>
           <div class="glass-panel card-pad two-col" style="margin-top:26px;align-items:center">
             <div>
-              <span class="glass-pill" style="border-color:rgba(0,212,255,.45);color:#9ae9ff">Ishlab chiqish bosqichida · 2026-yildan</span>
-              <h3 style="margin-top:16px;font-size:1.5rem">Dasturiy mahsulot loyihasi</h3>
-              <p style="margin-top:12px;color:var(--muted)"><strong>ShelfGuard</strong> — biznes jarayonlarini raqamlashtirish, nazorat qilish va avtomatlashtirishga qaratilgan dasturiy mahsulot konsepsiyasi.</p>
-              <p style="margin-top:12px;color:#f5d78d;font-weight:500">Loyiha biznes jarayonlarini samarali boshqarish, nazorat mexanizmlarini takomillashtirish va inson mehnatini yengillashtirish maqsadida ishlab chiqilmoqda.</p>
+              <span class="glass-pill" style="border-color:rgba(0,212,255,.45);color:#9ae9ff" data-i18n="shelfguard_status">Ishlab chiqish bosqichida · 2026-yildan</span>
+              <h3 style="margin-top:16px;font-size:1.5rem" data-i18n="shelfguard_project">Dasturiy mahsulot loyihasi</h3>
+              <p style="margin-top:12px;color:var(--muted)" data-i18n="shelfguard_desc"><strong>ShelfGuard</strong> — biznes jarayonlarini raqamlashtirish, nazorat qilish va avtomatlashtirishga qaratilgan dasturiy mahsulot konsepsiyasi.</p>
+              <p style="margin-top:12px;color:#f5d78d;font-weight:500" data-i18n="shelfguard_goal">Loyiha biznes jarayonlarini samarali boshqarish, nazorat mexanizmlarini takomillashtirish va inson mehnatini yengillashtirish maqsadida ishlab chiqilmoqda.</p>
             </div>
             <div class="meta-list" style="margin-top:0">
-              <div class="meta-item"><div class="meta-label">Asoschi va ishlab chiquvchi</div><div>Boronov Jorabek Ulug‘bek o‘g‘li</div></div>
-              <div class="meta-item"><div class="meta-label">Boshlangan yil</div><div>2026-yildan</div></div>
-              <div class="meta-item"><div class="meta-label">Rasmiy havola</div><div style="color:var(--muted)">Rasmiy ishga tushirish bilan e’lon qilinadi.</div></div>
+              <div class="meta-item"><div class="meta-label" data-i18n="founder_label">Asoschi va ishlab chiquvchi</div><div>Boronov Jorabek Ulug‘bek o‘g‘li</div></div>
+              <div class="meta-item"><div class="meta-label" data-i18n="started_label">Boshlangan yil</div><div data-i18n="started_since">2026-yildan</div></div>
+              <div class="meta-item"><div class="meta-label" data-i18n="official_link_label">Rasmiy havola</div><div style="color:var(--muted)" data-i18n="official_link">Rasmiy ishga tushirish bilan e’lon qilinadi.</div></div>
             </div>
           </div>
           <div class="two-col" style="margin-top:24px">
             <article class="glass-panel card-pad">
               <span class="glass-pill">JORABEK UZ</span>
-              <p style="margin-top:12px;color:var(--muted)">Shaxsiy brend va raqamli faoliyat yo‘nalishi. Texnologiyalar, sun’iy intellekt, dasturiy mahsulotlar, innovatsion g‘oyalar va raqamli kontentni rivojlantirishga qaratilgan.</p>
+              <p style="margin-top:12px;color:var(--muted)" data-i18n="jorabek_uz">Shaxsiy brend va raqamli faoliyat yo‘nalishi. Texnologiyalar, sun’iy intellekt, dasturiy mahsulotlar, innovatsion g‘oyalar va raqamli kontentni rivojlantirishga qaratilgan.</p>
             </article>
             <article class="glass-panel card-pad">
-              <h3>Qiziqishlari</h3>
+              <h3 data-i18n="interests_title">Qiziqishlari</h3>
               <div class="meta-list" style="margin-top:10px">
-                <div class="meta-item">Sun’iy intellekt va AI agentlar</div>
-                <div class="meta-item">Dasturlash va dasturiy mahsulotlar yaratish</div>
-                <div class="meta-item">Raqamli texnologiyalar va biznes jarayonlarini avtomatlashtirish</div>
-                <div class="meta-item">Tadbirkorlik, startaplar va innovatsion g‘oyalar</div>
-                <div class="meta-item">Video montaj, grafik dizayn va vizual effektlar</div>
-                <div class="meta-item">Shaxsiy brend va raqamli kontent yaratish</div>
-                <div class="meta-item">Sport, fitness va jismoniy rivojlanish</div>
-                <div class="meta-item">Avtomobillar va elektromobillar</div>
-                <div class="meta-item">Tabiat, tog‘lar va ko‘l sayohatlari</div>
-                <div class="meta-item">Detektiv, romantik, jangari va triller janridagi filmlar</div>
+                <div class="meta-item" data-i18n="interest_ai">Sun’iy intellekt va AI agentlar</div>
+                <div class="meta-item" data-i18n="interest_software">Dasturlash va dasturiy mahsulotlar yaratish</div>
+                <div class="meta-item" data-i18n="interest_automation">Raqamli texnologiyalar va biznes jarayonlarini avtomatlashtirish</div>
+                <div class="meta-item" data-i18n="interest_startups">Tadbirkorlik, startaplar va innovatsion g‘oyalar</div>
+                <div class="meta-item" data-i18n="interest_video">Video montaj, grafik dizayn va vizual effektlar</div>
+                <div class="meta-item" data-i18n="interest_brand">Shaxsiy brend va raqamli kontent yaratish</div>
+                <div class="meta-item" data-i18n="interest_fitness">Sport, fitness va jismoniy rivojlanish</div>
+                <div class="meta-item" data-i18n="interest_cars">Avtomobillar va elektromobillar</div>
+                <div class="meta-item" data-i18n="interest_travel">Tabiat, tog‘lar va ko‘l sayohatlari</div>
+                <div class="meta-item" data-i18n="interest_movies">Detektiv, romantik, jangari va triller janridagi filmlar</div>
               </div>
             </article>
           </div>
@@ -223,26 +245,26 @@
 
       <section id="contact" class="cosmos-section">
         <div class="container">
-          <span class="glass-pill">CONTACT — Pushti, binafsha va oltin portal</span>
-          <h2 class="section-title">Aloqa portali</h2>
+          <span class="glass-pill" data-i18n="contact_badge">CONTACT — Pushti, binafsha va oltin portal</span>
+          <h2 class="section-title" data-i18n="contact_title">Aloqa portali</h2>
           <div class="two-col" style="margin-top:26px">
             <div class="glass-panel card-pad" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
-              <h3>Ijtimoiy tarmoqlar va havolalar</h3>
-              <p style="color:var(--muted)">Shaxsiy sahifalar va loyiha havolalari:</p>
+              <h3 data-i18n="social_title">Ijtimoiy tarmoqlar va havolalar</h3>
+              <p style="color:var(--muted)" data-i18n="social_text">Shaxsiy sahifalar va loyiha havolalari:</p>
               <div class="actions" style="margin-top:4px">
-                <a class="btn-glass" href="https://jorabek-boronov-profile.vercel.app/" target="_blank" rel="noopener noreferrer">Veb-sayt ↗</a>
+                <a class="btn-glass" href="https://jorabek-boronov-profile.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="website_link">Veb-sayt ↗</a>
                 <a class="btn-glass" href="https://www.facebook.com/jorabek.boronov.12" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
                 <a class="btn-glass" href="https://youtube.com/@jorabekuz7729" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
                 <a class="btn-primary" href="https://wa.me/998975707370" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
               </div>
-              <p style="font-size:.8rem;color:var(--muted)">Kosmos: NASA, ESA, CSA, STScI (JWST / Hubble)</p>
+              <p style="font-size:.8rem;color:var(--muted)" data-i18n="cosmos_credit">Kosmos: NASA, ESA, CSA, STScI (JWST / Hubble)</p>
             </div>
             <div class="glass-panel card-pad">
-              <h3 style="margin-bottom:14px">Xabar yuborish</h3>
+              <h3 style="margin-bottom:14px" data-i18n="message_title">Xabar yuborish</h3>
               <form id="contact-form" style="display:grid;gap:12px">
-                <input id="c-name" type="text" class="input" placeholder="Ismingiz" required />
-                <textarea id="c-msg" rows="4" class="input" placeholder="Xabaringiz..." required></textarea>
-                <button type="submit" class="btn-primary">Xabarni tayyorlash</button>
+                <input id="c-name" type="text" class="input" placeholder="Ismingiz" required data-i18n-placeholder="name_placeholder" />
+                <textarea id="c-msg" rows="4" class="input" placeholder="Xabaringiz..." required data-i18n-placeholder="message_placeholder"></textarea>
+                <button type="submit" class="btn-primary" data-i18n="prepare_message">Xabarni tayyorlash</button>
               </form>
               <p id="c-status" style="margin-top:12px;color:#f5d78d;display:none"></p>
             </div>
@@ -250,11 +272,21 @@
         </div>
       </section>
     </main>
-    <footer class="footer">© <span id="yr"></span> Boronov Jorabek Ulug‘bek o‘g‘li. Biografik ma’lumotlar muallif tomonidan taqdim etilgan.</footer>
+    <footer class="footer">© <span id="yr"></span> Boronov Jorabek Ulug‘bek o‘g‘li. <span data-i18n="footer_text">Biografik ma’lumotlar muallif tomonidan taqdim etilgan.</span></footer>
   </div>
+  <script src="translations.js"></script>
   <script type="module">
     document.getElementById("yr").textContent = new Date().getFullYear();
-    document.getElementById("contact-form").onsubmit=e=>{e.preventDefault();const name=document.getElementById("c-name").value.trim(),st=document.getElementById("c-status");st.textContent=`Rahmat, ${name}! Xabaringiz tayyorlandi.`;st.style.display="block";e.target.reset()};
+    document.getElementById("contact-form").onsubmit=e=>{
+      e.preventDefault();
+      const name=document.getElementById("c-name").value.trim(),st=document.getElementById("c-status");
+      document.getElementById("c-name").dataset.lastName=name;
+      const language=window.SITE_LANGUAGE||"uz";
+      const template=window.SITE_TRANSLATIONS[language].contact_thanks;
+      st.textContent=template.replace("{name}",name);
+      st.style.display="block";
+      e.target.reset();
+    };
     const TINTS={
       home:"radial-gradient(circle at 22% 25%, rgba(157,78,221,.34), transparent 55%), radial-gradient(circle at 80% 70%, rgba(255,77,158,.25), transparent 50%)",
       about:"radial-gradient(circle at 75% 25%, rgba(212,175,55,.26), transparent 55%), radial-gradient(circle at 20% 75%, rgba(216,140,154,.28), transparent 55%)",
@@ -306,7 +338,7 @@
       const originalSetActive=setActive;
       const activeObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){activeId=e.target.id;originalSetActive(activeId)}}),{threshold:.45});
       ["home","about","career","shelfguard","contact"].forEach(id=>activeObserver.observe(document.getElementById(id)));
-      const loop=()=>{const t=clock.getElapsedTime(),lc=LIGHTS[activeId]||LIGHTS.home;lA.color.lerp(new THREE.Color(lc[0]),.04);lB.color.lerp(new THREE.Color(lc[1]),.04);if(!reduced){stars.rotation.y=t*.018;ring.rotation.z=t*.14;orb.position.y=-1.6+Math.sin(t*.8)*.25;group.rotation.y+=(ptr.x*.14-group.rotation.y)*.04;group.rotation.x+=(ptr.y*.09-group.rotation.x)*.04}renderer.render(scene,camera);requestAnimationFrame(loop)};loop();
+      const loop=()=>{const t=clock.getElapsedTime(),lc=LIGHTS[activeId]||LIGHTS.home;lA.color.lerp(new THREE.Color(lc[0]),.04);lB.color.lerp(new THREE.Color(lc[1]),.04);if(!reduced){sg.rotation.y=t*.018;ring.rotation.z=t*.14;orb.position.y=-1.6+Math.sin(t*.8)*.25;group.rotation.y+=(ptr.x*.14-group.rotation.y)*.04;group.rotation.x+=(ptr.y*.09-group.rotation.x)*.04}renderer.render(scene,camera);requestAnimationFrame(loop)};loop();
     }catch(err){console.warn("WebGL fallback active:",err)}
   </script>
 </body>
